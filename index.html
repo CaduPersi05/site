@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta Tag CRUCIAL para garantir a adaptação em iPhones e Androids -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aiasminb❤️</title>
+    <!-- Carregando Tailwind CSS para um design moderno e responsivo --><script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f3; /* Fundo suave */
+        }
+        .tab-button.active {
+            border-bottom: 3px solid #ef4444; /* Vermelho vibrante do Tailwind */
+            color: #ef4444;
+            font-weight: 700;
+        }
+        .content-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .message-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #fef2f2 100%);
+            border-left: 5px solid #ef4444;
+        }
+        
+        /* Garantir altura e alinhamento em todos os viewports, incluindo iOS */
+        .intro-container {
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        /* Ajuste fino para telas muito pequenas */
+        .tab-button {
+            padding: 1rem 0.5rem; /* Padding menor em telas pequenas */
+        }
+        @media (min-width: 640px) {
+            .tab-button {
+                padding: 1rem 0.75rem;
+            }
+        }
+        /* Estilo para o container de imagem, garantindo que ele sempre tenha um espaço */
+        #image-placeholder {
+             min-height: 300px;
+             /* Garantir que o placeholder da intro não tenha padding extra, mas centralize o conteúdo */
+             background-color: transparent !important;
+             box-shadow: none !important;
+             padding: 0 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-4xl bg-white rounded-xl content-card overflow-hidden">
+        
+        <!-- Header -->
+        <header class="p-6 bg-red-500 text-white">
+            <h1 class="text-3xl font-extrabold tracking-tight text-center">
+                Para minha Atleta  💗
+            </h1>
+            <p class="mt-1 text-center text-sm opacity-90">
+                Uma dose de carinho e motivação, feita só para você.
+            </p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <nav class="flex justify-around border-b border-gray-200 bg-gray-50">
+            <button id="tab-intro" data-sport="intro" class="tab-button flex-1 py-4 px-3 text-sm sm:text-lg text-gray-600 hover:text-red-500 transition duration-300 active">
+                ✨ Início
+            </button>
+            <button id="tab-iasmin" data-sport="iasmin" class="tab-button flex-1 py-4 px-3 text-sm sm:text-lg text-gray-600 hover:text-red-500 transition duration-300">
+                💖 Iasmin
+            </button>
+            <button id="tab-gym" data-sport="gym" class="tab-button flex-1 py-4 px-3 text-sm sm:text-lg text-gray-600 hover:text-red-500 transition duration-300">
+                💪 Academia
+            </button>
+            <button id="tab-run" data-sport="run" class="tab-button flex-1 py-4 px-3 text-sm sm:text-lg text-gray-600 hover:text-red-500 transition duration-300">
+                🏃‍♀️ Corrida
+            </button>
+            <button id="tab-swim" data-sport="swim" class="tab-button flex-1 py-4 px-3 text-sm sm:text-lg text-gray-600 hover:text-red-500 transition duration-300">
+                🏊 Natação
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <main id="content-container" class="p-6 sm:p-8">
+            <!-- Content will be injected here -->
+        </main>
+        
+    </div>
+
+    <script>
+        // Variáveis globais obrigatórias (mantidas por segurança, mas não utilizadas)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? JSON.parse(__initial_auth_token) : null;
+        
+        // DADOS DO SITE - COLOQUE AQUI OS LINKS DAS SUAS IMAGENS
+        const sportsData = {
+            // SEÇÃO INÍCIO
+            intro: {
+                title: "Vamos Embarcar Nessa Pequena Aventura!",
+                message: "Aqui você encontrará um cantinho só seu, cheio de carinho e motivação, focado nas coisas que te fazem mais forte. Você é incrível! Clique nos temas acima para a próxima surpresa.",
+                // ⚠️ IMAGEM DA INTRODUÇÃO
+                imageUrl: "l.jpg", 
+            },
+            
+            // DADO: IASMIN
+            iasmin: {
+                title: "💖 Iasmin 💖",
+                message: "I - inteligente/iluminada <br/> A - amorosa/ amiga <br/> S - sorridente/suadavel <br/> M- meiga/maravilhosa/mulherão/motivada <br/> I- incrivel/ inspiradora <br/> N -nadadora (nota 1000). <br/> Ficaria mais um pouco aqui dando adjetivos: mulher linda, alegre, estressadinha, gostosa, durona mas ao mesmo tempo mole kkkk, autoestima altíssima que não precisa tanto de elogio, mas vou elogiar sempre, quer você esteja de cabelo lá em cima, com roupa de dormir, arrumada, fedendo, cheirosa... Menina brincalhona, cheia de palhaçadinha, sorridente. Te amo 💗.",
+                // ⚠️ IMAGEM DE IASMIN
+                imageUrl: "ad.jpg", // Nome de arquivo sugerido, mude se necessário
+            },
+
+            // SEÇÃO ACADEMIA
+            gym: {
+                title: "Força ",
+                message: "Percebo em você o quanto é forte: uma mulher nova em que tenta demonstrar força o tempo todo, de que 'tá tudo bem', ocupa a mente com coisas que gosta para não ficar abatida. Você não faz essas coisas só por esse motivo, mas porque você também gosta e está fazendo pela sua saúde. E assim vai levando a vida. Continue sendo essa mulher forte, mas lembre-se que você não precisa carregar esse mundão nas costas sozinha. Quero ser seu ombro amigo em que você possa compartilhar, sei que você tem essa dificuldade, mas eu estou aqui para te ajudar no que for preciso. TE Amo muito! 💗", 
+                // ⚠️ IMAGEM DA ACADEMIA
+                imageUrl: "cartoon2.jpg", 
+            },
+            
+            // SEÇÃO CORRIDA
+            run: {
+                title: "A Velocidade dos Seus Objetivos",
+                message: "A estrada é longa, mas você no pace de 4:00 deixa ela pequena, falando em estrada muitos falam que é longa mas a corrida nos mostra o quanto é importante corrermos atras dos nossos objetivos, para chegar onde a gente quer. Continue correndo atras dos seus sonhos, voce é capaz e eu acredito muito em voce! te amo! 💗",
+                // ⚠️ IMAGEM DE CORRIDA
+                imageUrl: "cartoon1.jpg", 
+            },
+            
+            // SEÇÃO NATAÇÃO
+            swim: {
+                title: "Harmonia",
+                message: "Falando em natação, entre cada braçada, entre cada batida de perna, é assim que você se impulsiona para frente nessa sintonia. para que voce nao afunde é necessario essa harmonia entre os movimentos, nao posso esquecer da respiração, que é fundamental para que voce consiga manter o ritmo e nao se cansar tao rapido. Assim é a vida, precisamos encontrar essa harmonia entre nossos objetivos e nossa saúde mental e fisica, para que possamos seguir em frente sem nos afundar nas dificuldades do dia a dia.",
+                // ⚠️ IMAGEM DE NATAÇÃO
+                imageUrl: "cartoon.jpg", 
+            }
+        };
+
+        // ===============================================
+        // LÓGICA DE RENDERIZAÇÃO ESTÁTICA (Sem Gemini)
+        // ===============================================
+        
+        var currentSport = 'intro'; // Inicia na aba de introdução
+        var contentContainer = document.getElementById('content-container');
+        var tabButtons = document.querySelectorAll('.tab-button');
+        
+        /**
+         * Renderiza o conteúdo para a aba selecionada.
+         */
+        function renderContent(sportKey) {
+            currentSport = sportKey;
+            const data = sportsData[sportKey];
+
+            // 1. Atualiza os botões das abas
+            tabButtons.forEach(btn => {
+                if (btn.dataset.sport === sportKey) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // 2. Renderiza o container de conteúdo
+            
+            // Tratamento especial para as abas Início e Iasmin
+            if (sportKey === 'intro' || sportKey === 'iasmin') {
+                contentContainer.innerHTML = `
+                    <div class="intro-container">
+                        ${data.imageUrl ? `<div id="image-placeholder" class="mb-6 w-full flex justify-center"></div>` : 
+                            `<svg class="w-16 h-16 text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.5 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.5-3-9s1.343-9 3-9m-9 9h.01"></path></svg>`
+                        }
+                        
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">${data.title}</h2>
+                        
+                        <!-- Box de Mensagem -->
+                        <div class="message-box rounded-lg p-5 text-gray-700 w-full max-w-lg mx-auto">
+                            <p class="text-xl text-gray-700 leading-relaxed whitespace-pre-wrap">${data.message}</p>
+                        </div>
+                        
+                        <p class="mt-8 text-red-500 font-semibold text-lg">
+                            ${sportKey === 'intro' ? 'Clique em um tema acima para começar!' : 'Você me inspira todos os dias! ❤️'}
+                        </p>
+                    </div>
+                `;
+                
+                if (data.imageUrl) {
+                    const imagePlaceholder = document.getElementById('image-placeholder');
+                    displayImage(imagePlaceholder, data.imageUrl, sportKey);
+                }
+                
+                return;
+            }
+
+            // Conteúdo para Abas de Esportes (Gym, Run, Swim)
+            contentContainer.innerHTML = `
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">${data.title}</h2>
+                <div id="image-placeholder" class="min-h-[300px] flex items-center justify-center bg-gray-100 rounded-lg p-4 mb-6 shadow-inner">
+                    <!-- A imagem será carregada aqui -->
+                </div>
+                
+                <div class="message-box rounded-lg p-5 text-gray-700 mt-6">
+                    <p class="text-base sm:text-lg whitespace-pre-wrap leading-relaxed">${data.message}</p>
+                </div>
+            `;
+            
+            // 3. Exibe a imagem usando o URL fornecido pelo usuário
+            const imagePlaceholder = document.getElementById('image-placeholder');
+            displayImage(imagePlaceholder, data.imageUrl, sportKey);
+        }
+
+        /**
+         * Exibe a imagem estática no container.
+         */
+        function displayImage(container, imageUrl, sportKey) {
+            
+            // Se o URL contém o placeholder, exibe a mensagem de aviso.
+            if (imageUrl && imageUrl.includes("placehold.co")) {
+                 container.innerHTML = `
+                    <div class="text-center p-4">
+                        <img src="${imageUrl}" alt="Placeholder da imagem de ${sportKey}." class="w-full max-w-md max-h-[400px] object-contain rounded-lg bg-gray-200">
+                        <p class="text-sm text-red-500 mt-2 font-semibold">
+                            ⚠️ Por favor, substitua a URL do placeholder pela sua imagem de ${sportKey} no código JavaScript.
+                        </p>
+                    </div>
+                `;
+            } else if (imageUrl) {
+                 // Para imagens locais ('l.jpg', 'cartoon1.jpg'), usamos o caminho direto.
+                 container.innerHTML = `
+                    <img src="${imageUrl}" alt="Imagem personalizada de ${sportKey}" class="w-full max-w-md max-h-[400px] object-contain rounded-lg transition duration-500 ease-in-out transform hover:scale-[1.01]">
+                `;
+            } else {
+                 // Se imageUrl for nulo ou vazio e não for um placeholder.
+                 container.innerHTML = `<p class="text-gray-500">Nenhuma imagem definida para esta seção.</p>`;
+            }
+        }
+
+
+        // Inicialização e Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Adiciona listeners para os botões de aba
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const sport = button.dataset.sport;
+                    renderContent(sport);
+                }); // <-- FECHAMENTO 1: listener do click
+            }); // <-- FECHAMENTO 2: forEach
+
+            // Renderiza o conteúdo inicial (Intro)
+            renderContent(currentSport);
+        }); // <-- FECHAMENTO 3: DOMContentLoaded
+
+    </script>
+</body>
+</html>
